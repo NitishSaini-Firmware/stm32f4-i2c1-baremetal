@@ -8,12 +8,11 @@ i2c_status_t I2C1_BusRecover(void)
     RCC->AHB1ENR |= RCC_AHB1ENR_GPIOBEN;
     (void)RCC->AHB1ENR;
 
-    GPIOB->MODER &= ~((3U<<12)|(3U<<14));
-    GPIOB->MODER |= ((1U<<12)|(1U<<14));
     GPIOB->OTYPER |= ((1U<<6)|(1U<<7));
     GPIOB->PUPDR &= ~((3U<<12)|(3U<<14));
-
     GPIOB->BSRR = (1U<<6)|(1U<<7);
+    GPIOB->MODER &= ~((3U<<12)|(3U<<14));
+    GPIOB->MODER |= ((1U<<12)|(1U<<14));
     for(volatile uint32_t d=0; d<500; d++){}
 
     if(!(GPIOB->IDR & (1U<<7))){
@@ -55,13 +54,13 @@ i2c_status_t I2C1_Init(void)
         return I2C_ERR_BUSY;
     }
 
-    GPIOB->MODER &= ~((3U<<12)|(3U<<14));
-    GPIOB->MODER |= ((2U<<12)|(2U<<14));
     GPIOB->OTYPER |= ((1U<<6)|(1U<<7));
     GPIOB->OSPEEDR |= ((3U<<12)|(3U<<14));
     GPIOB->PUPDR &= ~((3U<<12)|(3U<<14));
     GPIOB->AFR[0] &= ~((0xFU<<24)|(0xFU<<28));
     GPIOB->AFR[0] |= ((4U<<24)|(4U<<28));
+    GPIOB->MODER &= ~((3U<<12)|(3U<<14));
+    GPIOB->MODER |= ((2U<<12)|(2U<<14));
 
     I2C1->CR1 |= I2C_CR1_SWRST;
     I2C1->CR1 &= ~I2C_CR1_SWRST;
